@@ -21,8 +21,8 @@ import {
 import { getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage';
 import firebaseConfig from '../../firebase-applet-config.json';
 import {
-  ADMIN_EMAIL,
   CATEGORY_DEFAULT_THUMBNAILS,
+  isAllowedAdminEmail,
   PROJECT_CATEGORIES,
   PROJECT_CONSTRAINTS,
   type ProjectCategory,
@@ -106,13 +106,7 @@ export async function checkIsAdminUser(
   emailVerified: boolean | undefined
 ): Promise<boolean> {
   if (!uid || !emailVerified) return false;
-  if (email === ADMIN_EMAIL) return true;
-  try {
-    const snap = await getDoc(doc(db, 'admins', uid));
-    return snap.exists();
-  } catch {
-    return false;
-  }
+  return isAllowedAdminEmail(email);
 }
 
 function toProjectItem(id: string, raw: Record<string, unknown>): ProjectItem {

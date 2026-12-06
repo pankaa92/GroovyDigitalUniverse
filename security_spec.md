@@ -2,8 +2,8 @@
 
 ## 1. Data Invariants
 1. **Unpublished Isolation**: Public visitors (authenticated or unauthenticated) may ONLY `get` or `list` `/projects/{projectId}` documents where `resource.data.published == true`. Unpublished drafts (`published == false`) are strictly restricted to verified admins (`isAdmin()`).
-2. **Admin-Only Writes**: Only a verified administrator (`request.auth != null && request.auth.token.email_verified == true` matching `gullygroovy@gmail.com` or an existing `/admins/{uid}` record) may create, update, or delete `/projects/{projectId}` documents.
-3. **Admin Collection Protection**: `/admins/{uid}` documents contain PII (`email`) and RBAC grants (`role`). Only the bootstrapped owner (`gullygroovy@gmail.com` with `email_verified == true`) may create, update, or delete admin records, and users may only read their own record (or bootstrapped admin may read any).
+2. **Admin-Only Writes**: Only a verified administrator (`request.auth != null && request.auth.token.email_verified == true` with `email` in `['gullygroovy@gmail.com', 'iampank3@gmail.com']`) may create, update, or delete `/projects/{projectId}` documents.
+3. **Admin Collection Lockdown**: `/admins/{uid}` is locked down (`allow read, write: if false`) so no user can escalate privileges; admin rights are restricted strictly to the two allowlisted emails.
 4. **Immutable Ownership & Timestamps**: `ownerId` and `createdAt` are immutable after creation; `createdAt` (on create) and `updatedAt` (on create/update) must equal `request.time`.
 5. **Bounded Types & Strict Keys**: Every string, URL, category enum, array (`tags.size() <= 8`), and document ID (`^[a-zA-Z0-9_\-]+$`, max 128 chars) is strictly bounded and validated; unknown/shadow fields are rejected.
 

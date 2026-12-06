@@ -29,15 +29,16 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
-    function isBootstrappedAdmin() {
-      return isVerifiedUser() && request.auth.token.email == 'gullygroovy@gmail.com';
+    function isAllowedAdmin() {
+      return isVerifiedUser() &&
+        request.auth.token.email in [
+          'gullygroovy@gmail.com',
+          'iampank3@gmail.com'
+        ];
     }
 
     function isAdmin() {
-      return isBootstrappedAdmin() || (
-        isVerifiedUser() &&
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
+      return isAllowedAdmin();
     }
 
     function isValidCategory(category) {
@@ -133,23 +134,9 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(projectId);
     }
 
-    // --- Collection: admins ---
+    // --- Collection: admins (locked; admin rights restricted strictly to allowlisted emails) ---
     match /admins/{uid} {
-      allow get: if isValidId(uid) && (isBootstrappedAdmin() || (isVerifiedUser() && request.auth.uid == uid));
-      allow list: if isBootstrappedAdmin();
-
-      allow create: if isBootstrappedAdmin() &&
-        isValidId(uid) &&
-        isValidAdminUser(incoming()) &&
-        incoming().createdAt == request.time;
-
-      allow update: if isBootstrappedAdmin() &&
-        isValidId(uid) &&
-        isValidAdminUser(incoming()) &&
-        incoming().createdAt == existing().createdAt &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role']);
-
-      allow delete: if isBootstrappedAdmin() && isValidId(uid);
+      allow read, write: if false;
     }
   }
 }

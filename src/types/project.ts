@@ -63,7 +63,17 @@ export const PROJECT_CONSTRAINTS = {
   ID_PATTERN: /^[a-zA-Z0-9_-]+$/,
 } as const;
 
-export const ADMIN_EMAIL = 'gullygroovy@gmail.com';
+export const ADMIN_EMAILS = [
+  'gullygroovy@gmail.com',
+  'iampank3@gmail.com',
+] as const;
+
+export function isAllowedAdminEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  const normalized = email.trim().toLowerCase();
+  return (ADMIN_EMAILS as readonly string[]).includes(normalized);
+}
+
 export const CONTACT_EMAIL = 'gullygroovy@gmail.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/techwithgroovy/';
 

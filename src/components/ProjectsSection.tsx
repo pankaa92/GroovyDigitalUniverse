@@ -17,6 +17,7 @@ interface ProjectsSectionProps {
   onSearchChange: (value: string) => void;
   selectedCategory: CategoryFilter;
   onCategoryChange: (category: CategoryFilter) => void;
+  isAdmin: boolean;
   onInspectProject: (project: ProjectItem) => void;
   onOpenAdmin: () => void;
 }
@@ -29,6 +30,7 @@ export function ProjectsSection({
   onSearchChange,
   selectedCategory,
   onCategoryChange,
+  isAdmin,
   onInspectProject,
   onOpenAdmin,
 }: ProjectsSectionProps) {
@@ -215,16 +217,19 @@ export function ProjectsSection({
               No websites published yet
             </h3>
             <p className="text-sm text-[#A8BAC8] max-w-md mx-auto">
-              Sign in to the Admin Dashboard to add your first website or load starter showcase
-              projects into your directory.
+              {isAdmin
+                ? 'Open the Admin Dashboard to add your first website or load starter showcase projects into your directory.'
+                : 'New projects and web launches will appear here shortly.'}
             </p>
-            <button
-              type="button"
-              onClick={onOpenAdmin}
-              className="px-5 py-2.5 rounded-full bg-[#00D9F5] hover:bg-[#3CE6FF] text-sm font-semibold text-[#001B2B] transition-colors cursor-pointer"
-            >
-              Open Admin Dashboard
-            </button>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={onOpenAdmin}
+                className="px-5 py-2.5 rounded-full bg-[#00D9F5] hover:bg-[#3CE6FF] text-sm font-semibold text-[#001B2B] transition-colors cursor-pointer"
+              >
+                Open Admin Dashboard
+              </button>
+            )}
           </div>
         ) : filteredProjects.length === 0 ? (
           <div className="mt-8 rounded-xl border border-[#07506A] bg-[#002033] p-10 text-center space-y-4">

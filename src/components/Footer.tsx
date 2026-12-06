@@ -1,11 +1,23 @@
+import type { User } from 'firebase/auth';
 import { CONTACT_EMAIL, INSTAGRAM_URL } from '../types/project';
 
 interface FooterProps {
+  user: User | null;
+  isAdmin: boolean;
+  onLogin: () => void;
+  onLogout: () => void;
   onJumpToSection: (sectionId: string) => void;
   onOpenAdmin: () => void;
 }
 
-export function Footer({ onJumpToSection, onOpenAdmin }: FooterProps) {
+export function Footer({
+  user,
+  isAdmin,
+  onLogin,
+  onLogout,
+  onJumpToSection,
+  onOpenAdmin,
+}: FooterProps) {
   return (
     <footer className="border-t border-[#07506A]/60 bg-[#001420] py-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
@@ -51,13 +63,31 @@ export function Footer({ onJumpToSection, onOpenAdmin }: FooterProps) {
           >
             Instagram
           </a>
-          <button
-            type="button"
-            onClick={onOpenAdmin}
-            className="text-[#00D9F5] hover:text-[#7CEEFF] transition-colors cursor-pointer"
-          >
-            Admin Dashboard
-          </button>
+          {!user ? (
+            <button
+              type="button"
+              onClick={onLogin}
+              className="text-[#00D9F5] hover:text-[#7CEEFF] transition-colors cursor-pointer"
+            >
+              Login
+            </button>
+          ) : isAdmin ? (
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="text-[#00D9F5] hover:text-[#7CEEFF] transition-colors cursor-pointer"
+            >
+              Admin Dashboard
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onLogout}
+              className="text-[#00D9F5] hover:text-[#7CEEFF] transition-colors cursor-pointer"
+            >
+              Logout
+            </button>
+          )}
         </div>
       </div>
     </footer>

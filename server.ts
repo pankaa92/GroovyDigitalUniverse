@@ -5,7 +5,7 @@ import crypto from 'crypto';
 import type { Request, Response } from 'express';
 
 const PORT = 3000;
-const ADMIN_EMAIL = 'gullygroovy@gmail.com';
+const ADMIN_EMAILS = ['gullygroovy@gmail.com', 'iampank3@gmail.com'];
 
 const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
 const firebaseConfig = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as {
@@ -49,7 +49,8 @@ async function verifyAdminToken(authHeader: string | undefined): Promise<boolean
     }
     const data = (await res.json()) as LookupResponse;
     const user = data.users?.[0];
-    return Boolean(user && user.email === ADMIN_EMAIL && user.emailVerified === true);
+    const normalizedEmail = user?.email?.trim().toLowerCase() ?? '';
+    return Boolean(user && user.emailVerified === true && ADMIN_EMAILS.includes(normalizedEmail));
   } catch {
     return false;
   }

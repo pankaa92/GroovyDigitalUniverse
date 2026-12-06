@@ -24,7 +24,6 @@ import {
   updateProject,
 } from '../lib/firebase';
 import {
-  ADMIN_EMAIL,
   FILTER_CATEGORIES,
   type CategoryFilter,
   type ProjectFormInput,
@@ -151,13 +150,13 @@ export function AdminDashboard({
       <div className="min-h-[75vh] flex items-center justify-center p-6">
         <div className="max-w-md w-full bg-[#002033]/95 rounded-2xl border border-[#07506A] p-8 space-y-6 text-center shadow-[0_24px_60px_-20px_rgba(0,12,24,0.9)]">
           <div className="space-y-2">
-            <p className="text-xs font-medium text-[#00D9F5]">Admin Access</p>
+            <p className="text-xs font-medium text-[#00D9F5]">Account Login</p>
             <h1 className="font-display text-2xl font-semibold text-[#F0F8FF]">
-              Sign in to Admin Dashboard
+              Sign in with Google
             </h1>
             <p className="text-sm text-[#A8BAC8] leading-relaxed">
-              Manage websites, thumbnails, categories, featured highlights, and live publishing for
-              Groovy Digital Universe.
+              Authorized administrators can sign in to manage Groovy Digital Universe. Visitors can
+              explore the portfolio freely without logging in.
             </p>
           </div>
 
@@ -179,7 +178,7 @@ export function AdminDashboard({
               ) : (
                 <LogIn className="w-4 h-4" />
               )}
-              <span>Sign in with Google</span>
+              <span>Login with Google</span>
             </button>
 
             <button
@@ -187,7 +186,7 @@ export function AdminDashboard({
               onClick={onBackToPublic}
               className="w-full px-5 py-2.5 rounded-lg border border-[#07506A] bg-[#002638]/70 hover:border-[#00D9F5] hover:bg-[#002638] text-sm font-medium text-[#A8BAC8] hover:text-[#F0F8FF] transition-colors cursor-pointer"
             >
-              Return to Public Portfolio
+              Explore Public Portfolio
             </button>
           </div>
         </div>
@@ -198,28 +197,33 @@ export function AdminDashboard({
   if (!isAdmin) {
     return (
       <div className="min-h-[75vh] flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-[#002033]/95 rounded-2xl border border-rose-500/40 p-8 space-y-5 text-center shadow-[0_24px_60px_-20px_rgba(0,12,24,0.9)]">
-          <h1 className="font-display text-2xl font-semibold text-[#F0F8FF]">Admin Access Required</h1>
+        <div className="max-w-md w-full bg-[#002033]/95 rounded-2xl border border-[#07506A] p-8 space-y-5 text-center shadow-[0_24px_60px_-20px_rgba(0,12,24,0.9)]">
+          <div className="space-y-2">
+            <p className="text-xs font-medium text-[#00D9F5]">Explorer Account</p>
+            <h1 className="font-display text-2xl font-semibold text-[#F0F8FF]">
+              Admin Dashboard Restricted
+            </h1>
+          </div>
           <p className="text-sm text-[#A8BAC8] leading-relaxed">
-            You are signed in as <span className="font-mono text-[#F0F8FF]">{user.email}</span>. Only
-            the verified portfolio administrator (<span className="font-mono text-[#00D9F5]">{ADMIN_EMAIL}</span>)
-            can modify projects.
+            You are signed in as <span className="font-mono text-[#F0F8FF]">{user.email}</span>{' '}
+            with standard explorer access. Only authorized administrators can open the Admin
+            Dashboard.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button
+              type="button"
+              onClick={onBackToPublic}
+              className="px-5 py-2.5 rounded-lg bg-[#00D9F5] hover:bg-[#3CE6FF] text-sm font-semibold text-[#001B2B] cursor-pointer"
+            >
+              Explore Portfolio
+            </button>
             <button
               type="button"
               onClick={handleSignOut}
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#002638] border border-[#07506A] hover:border-[#00D9F5] text-sm font-medium text-[#F0F8FF] cursor-pointer"
             >
               <LogOut className="w-4 h-4 text-[#00D9F5]" />
-              <span>Sign Out</span>
-            </button>
-            <button
-              type="button"
-              onClick={onBackToPublic}
-              className="px-4 py-2.5 rounded-lg border border-[#07506A] text-sm font-medium text-[#A8BAC8] hover:text-[#F0F8FF] hover:border-[#00D9F5] cursor-pointer"
-            >
-              View Portfolio
+              <span>Logout</span>
             </button>
           </div>
         </div>

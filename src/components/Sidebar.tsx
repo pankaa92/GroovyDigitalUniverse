@@ -1,3 +1,4 @@
+import type { User as FirebaseUser } from 'firebase/auth';
 import {
   Briefcase,
   Compass,
@@ -6,7 +7,10 @@ import {
   Globe,
   Home,
   LayoutGrid,
+  LogIn,
+  LogOut,
   Mail,
+  ShieldCheck,
   Sparkles,
   User,
   Wrench,
@@ -26,6 +30,11 @@ interface SidebarProps {
   selectedCategory: CategoryFilter;
   onSelectCategory: (category: CategoryFilter) => void;
   onJumpToSection: (sectionId: string) => void;
+  user: FirebaseUser | null;
+  isAdmin: boolean;
+  authBusy: boolean;
+  onLogin: () => void;
+  onLogout: () => void;
   onOpenAdmin: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
@@ -55,6 +64,11 @@ export function Sidebar({
   selectedCategory,
   onSelectCategory,
   onJumpToSection,
+  user,
+  isAdmin,
+  authBusy,
+  onLogin,
+  onLogout,
   onOpenAdmin,
   mobileOpen,
   onCloseMobile,
@@ -209,16 +223,62 @@ export function Sidebar({
           </a>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            onCloseMobile();
-            onOpenAdmin();
-          }}
-          className="lg:hidden w-full px-4 py-2 rounded-full text-sm font-semibold bg-[#00D9F5] hover:bg-[#3CE6FF] text-[#001B2B] transition-colors cursor-pointer"
-        >
-          Admin Dashboard
-        </button>
+        {!user ? (
+          <button
+            type="button"
+            disabled={authBusy}
+            onClick={() => {
+              onCloseMobile();
+              onLogin();
+            }}
+            className="lg:hidden w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-[#00D9F5] hover:bg-[#3CE6FF] disabled:opacity-60 text-[#001B2B] transition-colors cursor-pointer"
+          >
+            <LogIn className="w-4 h-4" />
+            <span>Login</span>
+          </button>
+        ) : isAdmin ? (
+          <div className="lg:hidden space-y-2">
+            <button
+              type="button"
+              onClick={() => {
+                onCloseMobile();
+                onOpenAdmin();
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-[#00D9F5] hover:bg-[#3CE6FF] text-[#001B2B] transition-colors cursor-pointer"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              <span>Admin Dashboard</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onCloseMobile();
+                onLogout();
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-[#07506A] text-[#A8BAC8] hover:text-[#F0F8FF] transition-colors cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Logout</span>
+            </button>
+          </div>
+        ) : (
+          <div className="lg:hidden space-y-2">
+            <p className="text-[11px] font-mono text-[#A8BAC8] truncate px-1">
+              Signed in: {user.email}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                onCloseMobile();
+                onLogout();
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-[#07506A] bg-[#002638] text-[#F0F8FF] hover:border-[#00D9F5] transition-colors cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Logout</span>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
