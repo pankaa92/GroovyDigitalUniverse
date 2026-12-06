@@ -1,0 +1,6 @@
+{
+  "name": "Groovy Digital Universe",
+  "description": "Explore Everything I've Built. A modern developer portfolio and website directory showcasing web applications, business websites, AI projects, gaming experiences, and developer tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A website, web application, or digital experience showcased in Groovy Digital Universe.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Display title of the website or project.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "description": "Short summary of what the project does and its key value.",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Live destination URL opened when visitors click Visit Website.",
+          "minLength": 8,
+          "maxLength": 2048,
+          "pattern": "^https?://.+"
+        },
+        "category": {
+          "type": "string",
+          "description": "Portfolio directory category.",
+          "enum": [
+            "Web Applications",
+            "Business Websites",
+            "AI Projects",
+            "Gaming Projects",
+            "Tools & Utilities",
+            "Other Projects"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 8 technology stack tags."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Preview thumbnail URL or local asset path.",
+          "maxLength": 2048
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the project is highlighted in the Featured Projects section."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the project is publicly visible on the homepage."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Manual display ordering priority."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the admin user who created the project.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "url",
+        "category",
+        "tags",
+        "thumbnailUrl",
+        "featured",
+        "published",
+        "sortOrder",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized portfolio administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified administrator email address.",
+          "minLength": 5,
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "description": "Administrator role identifier.",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Publicly readable (when published == true) and admin-managed portfolio website directory."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Restricted collection of authorized admin UIDs managed exclusively by the bootstrapped owner."
+    }
+  }
+}

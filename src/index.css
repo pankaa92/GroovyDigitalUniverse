@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oxanium", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #001b2b;
+    color: #f0f8ff;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Cyberpunk Navy & Cyan glass surface */
+.glass-surface {
+  background-color: rgba(0, 32, 51, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Subtle static starfield texture for deep midnight navy backdrop */
+.cyber-starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(240, 248, 255, 0.42) 0, transparent 100%),
+    radial-gradient(1px 1px at 28% 64%, rgba(0, 217, 245, 0.35) 0, transparent 100%),
+    radial-gradient(1.5px 1.5px at 44% 26%, rgba(240, 248, 255, 0.3) 0, transparent 100%),
+    radial-gradient(1px 1px at 63% 78%, rgba(0, 217, 245, 0.32) 0, transparent 100%),
+    radial-gradient(1px 1px at 78% 14%, rgba(240, 248, 255, 0.38) 0, transparent 100%),
+    radial-gradient(1.5px 1.5px at 89% 52%, rgba(0, 217, 245, 0.28) 0, transparent 100%),
+    radial-gradient(1px 1px at 19% 86%, rgba(240, 248, 255, 0.3) 0, transparent 100%),
+    radial-gradient(1px 1px at 54% 48%, rgba(240, 248, 255, 0.22) 0, transparent 100%);
+  background-size: 460px 460px;
+}
+
+/* Chamfered futuristic category button shape */
+.chamfer-tab {
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
