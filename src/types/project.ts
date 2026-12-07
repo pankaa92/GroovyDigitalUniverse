@@ -81,13 +81,56 @@ export const HERO_IMAGE_PATH = '/src/assets/images/hero_nature_space_17965537783
 export const DEVELOPER_AVATAR_PATH = '/src/assets/images/developer_cosmic_portrait_1796553780384.jpg';
 
 export const CATEGORY_DEFAULT_THUMBNAILS: Record<ProjectCategory, string> = {
-  'Web Applications': '/src/assets/images/thumb_cat_webapps_1796556606292.jpg',
-  'Business Websites': '/src/assets/images/thumb_cat_business_1796556608295.jpg',
-  'AI Projects': '/src/assets/images/thumb_cat_ai_1796556608285.jpg',
-  'Gaming Projects': '/src/assets/images/thumb_cat_gaming_1796556608923.jpg',
-  'Tools & Utilities': '/src/assets/images/thumb_cat_tools_1796556607442.jpg',
-  'Other Projects': '/src/assets/images/thumb_cat_other_1796556608138.jpg',
+  'Web Applications': '/src/assets/images/thumb_webapps_cloud_1796649319734.jpg',
+  'Business Websites': '/src/assets/images/thumb_business_brand_1796649320489.jpg',
+  'AI Projects': '/src/assets/images/thumb_ai_neural_1796649320596.jpg',
+  'Gaming Projects': '/src/assets/images/thumb_gaming_arena_1796649322171.jpg',
+  'Tools & Utilities': '/src/assets/images/thumb_tools_workflow_1796649319936.jpg',
+  'Other Projects': '/src/assets/images/thumb_music_vibe_1796649319214.jpg',
 };
+
+export const CATEGORY_THUMBNAIL_VARIANTS: Record<ProjectCategory, readonly string[]> = {
+  'Web Applications': [
+    '/src/assets/images/thumb_webapps_cloud_1796649319734.jpg',
+    '/src/assets/images/thumb_cat_webapps_1796556606292.jpg',
+  ],
+  'Business Websites': [
+    '/src/assets/images/thumb_business_brand_1796649320489.jpg',
+    '/src/assets/images/thumb_cat_business_1796556608295.jpg',
+  ],
+  'AI Projects': [
+    '/src/assets/images/thumb_ai_neural_1796649320596.jpg',
+    '/src/assets/images/thumb_cat_ai_1796556608285.jpg',
+  ],
+  'Gaming Projects': [
+    '/src/assets/images/thumb_gaming_arena_1796649322171.jpg',
+    '/src/assets/images/thumb_cat_gaming_1796556608923.jpg',
+  ],
+  'Tools & Utilities': [
+    '/src/assets/images/thumb_tools_workflow_1796649319936.jpg',
+    '/src/assets/images/thumb_cat_tools_1796556607442.jpg',
+  ],
+  'Other Projects': [
+    '/src/assets/images/thumb_music_vibe_1796649319214.jpg',
+    '/src/assets/images/thumb_cat_other_1796556608138.jpg',
+  ],
+};
+
+export function getCategoryFallbackThumbnail(category: ProjectCategory, seed = ''): string {
+  const variants = CATEGORY_THUMBNAIL_VARIANTS[category];
+  if (!variants || variants.length === 0) {
+    return CATEGORY_DEFAULT_THUMBNAILS[category];
+  }
+  const cleanSeed = seed.trim();
+  if (!cleanSeed) {
+    return variants[0];
+  }
+  let hash = 0;
+  for (let i = 0; i < cleanSeed.length; i += 1) {
+    hash = (hash * 31 + cleanSeed.charCodeAt(i)) >>> 0;
+  }
+  return variants[hash % variants.length];
+}
 
 export interface CuratedThumbnailPreset {
   label: string;
@@ -97,32 +140,62 @@ export interface CuratedThumbnailPreset {
 
 export const CURATED_THUMBNAILS: readonly CuratedThumbnailPreset[] = [
   {
-    label: 'Web Applications',
+    label: 'Cloud Web Apps',
+    category: 'Web Applications',
+    url: '/src/assets/images/thumb_webapps_cloud_1796649319734.jpg',
+  },
+  {
+    label: 'SaaS Hologram',
     category: 'Web Applications',
     url: '/src/assets/images/thumb_cat_webapps_1796556606292.jpg',
   },
   {
-    label: 'Business Websites',
+    label: 'Digital Flagship',
+    category: 'Business Websites',
+    url: '/src/assets/images/thumb_business_brand_1796649320489.jpg',
+  },
+  {
+    label: 'Corporate Skyline',
     category: 'Business Websites',
     url: '/src/assets/images/thumb_cat_business_1796556608295.jpg',
   },
   {
-    label: 'AI Projects',
+    label: 'Future of AI',
+    category: 'AI Projects',
+    url: '/src/assets/images/thumb_ai_neural_1796649320596.jpg',
+  },
+  {
+    label: 'Neural Core Lab',
     category: 'AI Projects',
     url: '/src/assets/images/thumb_cat_ai_1796556608285.jpg',
   },
   {
-    label: 'Gaming Projects',
+    label: 'Next-Gen Gaming',
+    category: 'Gaming Projects',
+    url: '/src/assets/images/thumb_gaming_arena_1796649322171.jpg',
+  },
+  {
+    label: 'Hex Cyber Arena',
     category: 'Gaming Projects',
     url: '/src/assets/images/thumb_cat_gaming_1796556608923.jpg',
   },
   {
-    label: 'Tools & Utilities',
+    label: 'Dev Workflow',
+    category: 'Tools & Utilities',
+    url: '/src/assets/images/thumb_tools_workflow_1796649319936.jpg',
+  },
+  {
+    label: 'Cyber Gears Kit',
     category: 'Tools & Utilities',
     url: '/src/assets/images/thumb_cat_tools_1796556607442.jpg',
   },
   {
-    label: 'Other Projects',
+    label: 'Music Experience',
+    category: 'Other Projects',
+    url: '/src/assets/images/thumb_music_vibe_1796649319214.jpg',
+  },
+  {
+    label: 'Orbital Portal',
     category: 'Other Projects',
     url: '/src/assets/images/thumb_cat_other_1796556608138.jpg',
   },

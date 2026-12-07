@@ -384,10 +384,13 @@ export function AdminProjectModal({
                 <div className="space-y-2">
                   <div className="text-[11px] text-[#A8BAC8] flex items-center gap-1.5">
                     <ImagePlus className="w-3.5 h-3.5 text-[#00D9F5]" />
-                    <span>Choose a category-based thumbnail or backdrop preset:</span>
+                    <span>Choose a category-specific thumbnail or backdrop preset:</span>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {CURATED_THUMBNAILS.filter((preset) => Boolean(preset.category)).map((preset) => {
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1">
+                    {[
+                      ...CURATED_THUMBNAILS.filter((p) => p.category === category),
+                      ...CURATED_THUMBNAILS.filter((p) => Boolean(p.category) && p.category !== category),
+                    ].map((preset) => {
                       const isSelected = thumbnailUrl === preset.url;
                       const isCategoryMatch = preset.category === category;
                       return (
@@ -399,7 +402,7 @@ export function AdminProjectModal({
                             isSelected
                               ? 'border-[#00D9F5] ring-1 ring-[#00D9F5]'
                               : isCategoryMatch
-                                ? 'border-[#00A9D6]/80 hover:border-[#00D9F5]'
+                                ? 'border-[#00A9D6]/85 hover:border-[#00D9F5]'
                                 : 'border-[#07506A] hover:border-[#00D9F5]/80'
                           }`}
                         >

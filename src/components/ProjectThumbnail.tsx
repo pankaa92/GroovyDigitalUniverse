@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CATEGORY_DEFAULT_THUMBNAILS, type ProjectCategory } from '../types/project';
+import { getCategoryFallbackThumbnail, type ProjectCategory } from '../types/project';
 
 interface ProjectThumbnailProps {
   src: string;
@@ -17,7 +17,7 @@ export function ProjectThumbnail({
   showCategoryBadge = false,
 }: ProjectThumbnailProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const resolvedSrc = src.trim() || CATEGORY_DEFAULT_THUMBNAILS[category];
+  const resolvedSrc = src.trim() || getCategoryFallbackThumbnail(category, title);
 
   if (resolvedSrc && failedSrc !== resolvedSrc) {
     return (
