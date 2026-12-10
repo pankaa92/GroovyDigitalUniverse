@@ -222,6 +222,11 @@ function PortfolioApp() {
                   onContactClick={() => jumpToSection('contact')}
                 />
 
+                <AboutSection
+                  onExploreClick={() => jumpToSection('projects')}
+                  onContactClick={() => jumpToSection('contact')}
+                />
+
                 <ProjectsSection
                   projects={publicProjects}
                   loading={publicLoading}
@@ -234,8 +239,6 @@ function PortfolioApp() {
                   onInspectProject={(proj) => setInspectProject(proj)}
                   onOpenAdmin={() => navigateView('admin')}
                 />
-
-                <AboutSection />
 
                 <ContactSection />
               </main>

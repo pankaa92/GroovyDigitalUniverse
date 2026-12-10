@@ -68,6 +68,13 @@ export function Navbar({
         >
           <button
             type="button"
+            onClick={() => handleLinkClick('about')}
+            className="hover:text-[#00D9F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 border-transparent hover:border-[#00D9F5]"
+          >
+            About Us
+          </button>
+          <button
+            type="button"
             onClick={() => handleLinkClick('featured')}
             className="hover:text-[#00D9F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 border-transparent hover:border-[#00D9F5]"
           >
@@ -79,13 +86,6 @@ export function Navbar({
             className="hover:text-[#00D9F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 border-transparent hover:border-[#00D9F5]"
           >
             Projects
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('about')}
-            className="hover:text-[#00D9F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 border-transparent hover:border-[#00D9F5]"
-          >
-            About
           </button>
           <button
             type="button"

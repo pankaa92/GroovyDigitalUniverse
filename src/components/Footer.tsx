@@ -33,6 +33,13 @@ export function Footer({
         <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#A8BAC8]">
           <button
             type="button"
+            onClick={() => onJumpToSection('about')}
+            className="hover:text-[#00D9F5] transition-colors cursor-pointer"
+          >
+            About Us
+          </button>
+          <button
+            type="button"
             onClick={() => onJumpToSection('featured')}
             className="hover:text-[#00D9F5] transition-colors cursor-pointer"
           >
@@ -44,13 +51,6 @@ export function Footer({
             className="hover:text-[#00D9F5] transition-colors cursor-pointer"
           >
             Projects
-          </button>
-          <button
-            type="button"
-            onClick={() => onJumpToSection('about')}
-            className="hover:text-[#00D9F5] transition-colors cursor-pointer"
-          >
-            About
           </button>
           <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#00D9F5] transition-colors">
             {CONTACT_EMAIL}

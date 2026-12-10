@@ -122,6 +122,17 @@ export function Sidebar({
               </span>
             </button>
 
+            <button
+              type="button"
+              onClick={() => handleNavJump('about')}
+              className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-[#A8BAC8] hover:text-[#00D9F5] hover:bg-[#002638] transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2.5">
+                <User className="w-4 h-4 text-[#00A9D6]" />
+                <span>About Us</span>
+              </span>
+            </button>
+
             {featuredCount > 0 && (
               <button
                 type="button"
@@ -137,17 +148,6 @@ export function Sidebar({
                 </span>
               </button>
             )}
-
-            <button
-              type="button"
-              onClick={() => handleNavJump('about')}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-[#A8BAC8] hover:text-[#00D9F5] hover:bg-[#002638] transition-colors cursor-pointer"
-            >
-              <span className="flex items-center gap-2.5">
-                <User className="w-4 h-4 text-[#00A9D6]" />
-                <span>About Me</span>
-              </span>
-            </button>
 
             <button
               type="button"
